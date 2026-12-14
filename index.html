@@ -469,62 +469,121 @@
     </div>
   </section>
 
-  <!-- Testimonials Section -->
+  <!-- Testimonials Section (Interactive Carousel) -->
   <section class="section">
     <div class="container">
-      <div class="section-header text-center">
+      <div class="section-header text-center reveal">
         <span class="section-eyebrow">Testimoni Klien</span>
         <h2 class="section-title">Dipercaya Berbagai Merek Lokal &amp; Global</h2>
         <p class="section-subtitle">Pengalaman nyata para mitra bisnis yang telah mempercayakan kepatuhan regulasi mereka kepada tim kami.</p>
       </div>
 
-      <div class="testimonial-grid">
-        <div class="testimonial-card">
-          <div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="quote">"Sertifikasi IDAK dan registrasi produk kami jadi jauh lebih cepat berkat Halalteknova. Penanganan timnya sigap, detail, dan responsnya sangat efektif."</p>
-          <div class="author">
-            <div class="avatar">KJ</div>
-            <div>
-              <strong>Kweon Jinny</strong>
-              <span>Direktur, MedTech Partner</span>
+      <div class="carousel-wrapper reveal">
+        <div class="carousel-viewport" id="testimonialViewport">
+          <div class="carousel-track" id="testimonialTrack">
+            <div class="testimonial-card">
+              <div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="quote">"Sertifikasi IDAK dan registrasi produk kami jadi jauh lebih cepat berkat Halalteknova. Penanganan timnya sigap, detail, dan responsnya sangat efektif."</p>
+              <div class="author">
+                <div class="avatar">KJ</div>
+                <div>
+                  <strong>Kweon Jinny</strong>
+                  <span>Direktur, MedTech Partner</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="quote">"Prosesnya cukup cepat, dan kami selalu mendapat update tepat waktu. Sangat informatif dan transparan di setiap tahapan regulasi."</p>
+              <div class="author">
+                <div class="avatar">MA</div>
+                <div>
+                  <strong>Mahsya</strong>
+                  <span>WHITE MEDIENCE Indonesia</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="quote">"Konsultan mereka cepat dan responsif. Semua ditangani detail dan efisien. Jika ada kendala dokumen, mereka segera mengidentifikasi dan menyelesaikannya."</p>
+              <div class="author">
+                <div class="avatar">PP</div>
+                <div>
+                  <strong>Puput</strong>
+                  <span>STAR COSPHARM Indonesia</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="quote">"Konsultan bekerja efisien, semua dokumen yang diunggah rapi dan akurat, tanpa ada masalah selama proses verifikasi BPOM."</p>
+              <div class="author">
+                <div class="avatar">ST</div>
+                <div>
+                  <strong>Stefany</strong>
+                  <span>DERMATEK</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="quote">"Semua dokumen dipersiapkan dengan sangat rapi dan akurat. Tanpa pendampingan Halalteknova, proses persetujuan pasti jauh lebih lama."</p>
+              <div class="author">
+                <div class="avatar">BY</div>
+                <div>
+                  <strong>Bayu</strong>
+                  <span>EBLO Teknologi Indonesia</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="quote">"Dukungan luar biasa untuk sertifikasi halal BPJPH dan BPOM. Respon cepat dan efektif membuat registrasi produk kami berjalan lancar."</p>
+              <div class="author">
+                <div class="avatar">NK</div>
+                <div>
+                  <strong>Neny Kurniati</strong>
+                  <span>Regulatory Affairs Specialist</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="testimonial-card">
-          <div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="quote">"Prosesnya sangat transparan dan kami selalu mendapat update tepat waktu. Jika ada kekurangan dokumen dari pabrik, tim Halalteknova langsung memberi solusi konkret."</p>
-          <div class="author">
-            <div class="avatar">PC</div>
-            <div>
-              <strong>Puput Clarissa</strong>
-              <span>Regulatory Lead, Beauty Brand</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="quote">"Semua dokumen diunggah rapi dan akurat, termasuk saat pendampingan audit halal BPJPH dan BPOM. Mitra paling bisa diandalkan untuk masuk ke pasar Indonesia."</p>
-          <div class="author">
-            <div class="avatar">NK</div>
-            <div>
-              <strong>Neny Kurniati</strong>
-              <span>Regulatory Affairs Specialist</span>
-            </div>
-          </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" id="prevTestimonial" aria-label="Testimoni Sebelumnya">&larr;</button>
+          <div class="carousel-dots" id="testimonialDots"></div>
+          <button type="button" class="carousel-btn" id="nextTestimonial" aria-label="Testimoni Berikutnya">&rarr;</button>
         </div>
       </div>
 
-      <!-- Trusted Brands Strip -->
-      <div class="partners-strip">
-        <span class="partners-label">Telah membantu lebih dari 300+ perusahaan di sektor:</span>
-        <div class="partners-logos">
-          <span>Medical Devices</span>
-          <span>Skincare &amp; Cosmetics</span>
-          <span>Food &amp; Beverage</span>
-          <span>Halal Manufacturing</span>
-          <span>Home Care (PKRT)</span>
+      <!-- Infinite Marquee Trusted Brands Strip -->
+      <div class="partners-strip reveal">
+        <span class="partners-label">Dipercaya oleh 300+ merek &amp; organisasi di berbagai sektor industri:</span>
+        <div class="marquee-container">
+          <div class="marquee-track">
+            <span class="marquee-pill">BPJPH Halal Certified</span>
+            <span class="marquee-pill">Medical Devices (AKL / AKD)</span>
+            <span class="marquee-pill">IDAK &amp; CDAKB</span>
+            <span class="marquee-pill">Skincare &amp; Cosmetics (NA)</span>
+            <span class="marquee-pill">Food &amp; Beverage (MD / ML)</span>
+            <span class="marquee-pill">SMKPO Certified</span>
+            <span class="marquee-pill">PKRT Kemenkes</span>
+            <span class="marquee-pill">Health Supplements</span>
+            <span class="marquee-pill">BPJPH Halal Certified</span>
+            <span class="marquee-pill">Medical Devices (AKL / AKD)</span>
+            <span class="marquee-pill">IDAK &amp; CDAKB</span>
+            <span class="marquee-pill">Skincare &amp; Cosmetics (NA)</span>
+            <span class="marquee-pill">Food &amp; Beverage (MD / ML)</span>
+            <span class="marquee-pill">SMKPO Certified</span>
+            <span class="marquee-pill">PKRT Kemenkes</span>
+            <span class="marquee-pill">Health Supplements</span>
+          </div>
         </div>
       </div>
     </div>

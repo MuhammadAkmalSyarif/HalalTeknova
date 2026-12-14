@@ -289,3 +289,139 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+
+// =========================================================
+// SCROLL REVEAL & INTERACTIVE TESTIMONIAL CAROUSEL
+// =========================================================
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Auto-apply reveal & staggered cascade to cards & section headers
+  const revealSelectors = [
+    ".section-header",
+    ".section-header-row",
+    ".service-card",
+    ".authority-card",
+    ".why-left",
+    ".why-card",
+    ".process-step",
+    ".article-card",
+    ".faq-wrap",
+    ".contact-info",
+    ".contact-form-card"
+  ];
+
+  const revealTargets = document.querySelectorAll(revealSelectors.join(", "));
+  revealTargets.forEach((el) => el.classList.add("reveal"));
+
+  // Stagger sibling cards inside grids
+  document
+    .querySelectorAll(".services-grid, .authority-grid, .why-cards, .process-grid, .articles-grid")
+    .forEach((grid) => {
+      Array.from(grid.children).forEach((child, idx) => {
+        child.style.transitionDelay = `${idx * 80}ms`;
+      });
+    });
+
+  const allReveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const revealObs = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    allReveals.forEach((el) => revealObs.observe(el));
+  } else {
+    allReveals.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  // 2. Testimonial Carousel
+  const track = document.getElementById("testimonialTrack");
+  const viewport = document.getElementById("testimonialViewport");
+  const prevBtn = document.getElementById("prevTestimonial");
+  const nextBtn = document.getElementById("nextTestimonial");
+  const dotsWrap = document.getElementById("testimonialDots");
+
+  if (track && viewport && dotsWrap) {
+    const cards = Array.from(track.children);
+    let currentIndex = 0;
+    let autoplayTimer = null;
+
+    const getVisibleCount = () => {
+      if (window.innerWidth <= 768) return 1;
+      if (window.innerWidth <= 1024) return 2;
+      return 3;
+    };
+
+    const getMaxIndex = () => Math.max(0, cards.length - getVisibleCount());
+
+    const buildDots = () => {
+      dotsWrap.innerHTML = "";
+      const maxIdx = getMaxIndex();
+      for (let i = 0; i <= maxIdx; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "carousel-dot" + (i === currentIndex ? " active" : "");
+        dot.setAttribute("aria-label", `Slide ${i + 1}`);
+        dot.addEventListener("click", () => goTo(i));
+        dotsWrap.appendChild(dot);
+      }
+    };
+
+    const updateCarousel = () => {
+      const maxIdx = getMaxIndex();
+      if (currentIndex > maxIdx) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = maxIdx;
+
+      const cardWidth = cards[0].getBoundingClientRect().width;
+      const gap = 24;
+      track.style.transform = `translateX(-${currentIndex * (cardWidth + gap)}px)`;
+
+      Array.from(dotsWrap.children).forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentIndex);
+      });
+    };
+
+    const goTo = (index) => {
+      const maxIdx = getMaxIndex();
+      currentIndex = index > maxIdx ? 0 : index < 0 ? maxIdx : index;
+      updateCarousel();
+    };
+
+    const startAutoplay = () => {
+      stopAutoplay();
+      autoplayTimer = setInterval(() => goTo(currentIndex + 1), 4200);
+    };
+
+    const stopAutoplay = () => {
+      if (autoplayTimer) clearInterval(autoplayTimer);
+    };
+
+    prevBtn?.addEventListener("click", () => {
+      goTo(currentIndex - 1);
+      startAutoplay();
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      goTo(currentIndex + 1);
+      startAutoplay();
+    });
+
+    viewport.addEventListener("mouseenter", stopAutoplay);
+    viewport.addEventListener("mouseleave", startAutoplay);
+
+    window.addEventListener("resize", () => {
+      buildDots();
+      updateCarousel();
+    });
+
+    buildDots();
+    updateCarousel();
+    startAutoplay();
+  }
+});

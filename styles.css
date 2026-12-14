@@ -1460,3 +1460,260 @@ a {
   .faq-wrap { padding: 20px 16px; }
   .faq-answer { padding: 0 16px 16px; }
 }
+
+
+/* =========================================================
+   ANIMATIONS & MOTION EFFECTS (Scroll Reveal, Carousel, Marquee, Float)
+   ========================================================= */
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(7px); }
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(19, 188, 206, 0.45); }
+  70% { box-shadow: 0 0 0 12px rgba(19, 188, 206, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(19, 188, 206, 0); }
+}
+
+@keyframes shimmerMove {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero initial entrance + ambient float */
+.hero-content > * {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-content > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-content > *:nth-child(2) { animation-delay: 0.14s; }
+.hero-content > *:nth-child(3) { animation-delay: 0.22s; }
+.hero-content > *:nth-child(4) { animation-delay: 0.30s; }
+.hero-content > *:nth-child(5) { animation-delay: 0.38s; }
+
+.compliance-card {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.floating-stat {
+  animation: floatReverse 5s ease-in-out infinite;
+}
+
+.pulse-dot {
+  animation: pulseRing 2.2s infinite;
+}
+
+.floating-wa {
+  animation: pulseRing 2.8s infinite;
+}
+
+.cc-progress-fill {
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+  background-size: 200% 100%;
+  animation: shimmerMove 3s linear infinite;
+  transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Service & Authority icon micro-animation */
+.service-card .service-icon,
+.process-step .step-circle,
+.why-card .why-num {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s, color 0.28s;
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.08) rotate(-4deg);
+  background: var(--primary);
+  color: var(--white);
+}
+
+.process-step {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.process-step:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+}
+
+.process-step:hover .step-circle {
+  background: var(--accent);
+  color: var(--dark);
+  transform: scale(1.08);
+}
+
+.why-card:hover .why-num {
+  background: var(--accent);
+  color: var(--white);
+  transform: scale(1.1);
+}
+
+/* Testimonial Interactive Carousel */
+.carousel-wrapper {
+  position: relative;
+  margin-bottom: 44px;
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.carousel-track .testimonial-card {
+  flex: 0 0 calc((100% - 48px) / 3);
+  min-width: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.carousel-track .testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.carousel-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.carousel-btn:hover {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+  transform: scale(1.06);
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: #CBD5E1;
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.carousel-dot.active {
+  width: 26px;
+  background: var(--accent-deep);
+}
+
+/* Infinite Horizontal Marquee */
+.marquee-container {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-pill {
+  background: var(--soft-bg);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 1024px) {
+  .carousel-track .testimonial-card {
+    flex: 0 0 calc((100% - 24px) / 2);
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-track .testimonial-card {
+    flex: 0 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
