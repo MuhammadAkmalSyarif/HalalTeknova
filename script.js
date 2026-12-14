@@ -424,4 +424,41 @@ document.addEventListener("DOMContentLoaded", () => {
     updateCarousel();
     startAutoplay();
   }
+
+  // Hero Background Slideshow (Crossfade + Ken Burns)
+  const heroSlides = document.querySelectorAll(".hero-bg-slide");
+  const heroDots = document.querySelectorAll(".hero-bg-dot");
+  if (heroSlides.length > 1) {
+    let heroIndex = 0;
+    let heroTimer = null;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const setHeroSlide = (nextIndex) => {
+      heroIndex = (nextIndex + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === heroIndex);
+      });
+      heroDots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === heroIndex);
+      });
+    };
+
+    const startHeroSlideshow = () => {
+      if (prefersReducedMotion) return;
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => {
+        setHeroSlide(heroIndex + 1);
+      }, 5000);
+    };
+
+    heroDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const target = Number(dot.dataset.heroSlide || 0);
+        setHeroSlide(target);
+        startHeroSlideshow();
+      });
+    });
+
+    startHeroSlideshow();
+  }
 });

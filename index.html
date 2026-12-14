@@ -102,7 +102,18 @@
 
   <!-- Hero Section -->
   <section class="hero" id="beranda">
+    <div class="hero-bg-slideshow" aria-hidden="true">
+      <div class="hero-bg-slide active" style="background-image: url('assets/hero/hero-cosmetics.jpg');"></div>
+      <div class="hero-bg-slide" style="background-image: url('assets/hero/hero-medical.jpg');"></div>
+      <div class="hero-bg-slide" style="background-image: url('assets/hero/hero-aesthetic.jpg');"></div>
+      <div class="hero-bg-overlay"></div>
+    </div>
     <div class="hero-bg-grid" aria-hidden="true"></div>
+    <div class="hero-bg-dots" role="tablist" aria-label="Pilih latar belakang beranda">
+      <button type="button" class="hero-bg-dot active" data-hero-slide="0" aria-label="Latar belakang 1: Kosmetik"></button>
+      <button type="button" class="hero-bg-dot" data-hero-slide="1" aria-label="Latar belakang 2: Alat Kesehatan"></button>
+      <button type="button" class="hero-bg-dot" data-hero-slide="2" aria-label="Latar belakang 3: Estetika &amp; Klinik"></button>
+    </div>
     <div class="container hero-grid">
       <div class="hero-content">
         <div class="hero-pill">
