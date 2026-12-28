@@ -267,7 +267,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const localRaw = localStorage.getItem("halalteknova_articles");
       if (localRaw) {
         const parsed = JSON.parse(localRaw);
-        if (Array.isArray(parsed) && parsed.length) {
+        if (Array.isArray(parsed)) {
           renderArticles(parsed);
           return;
         }
@@ -280,7 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const res = await fetch("data/articles.json", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
-        if (Array.isArray(data) && data.length) {
+        if (Array.isArray(data)) {
           renderArticles(data);
           return;
         }
@@ -293,6 +293,12 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   loadArticles();
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === "halalteknova_articles") {
+      loadArticles();
+    }
+  });
 
   modalClose?.addEventListener("click", closeModal);
   modalCta?.addEventListener("click", closeModal);

@@ -181,10 +181,23 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Data Loading & Saving
+  const syncToLocalApi = async () => {
+    try {
+      await fetch("../api/articles", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(articles)
+      });
+    } catch (_) {
+      // Static host without /api/articles: localStorage remains active
+    }
+  };
+
   const saveArticlesLocal = () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
     updateStats();
     renderList();
+    syncToLocalApi();
   };
 
   const initData = async () => {
@@ -193,7 +206,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length) {
+        if (Array.isArray(parsed)) {
           articles = parsed;
           updateStats();
           renderList();
@@ -207,7 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const res = await fetch("../data/articles.json", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
-        if (Array.isArray(data) && data.length) {
+        if (Array.isArray(data)) {
           articles = data;
           saveArticlesLocal();
           updateLivePreview();
@@ -380,7 +393,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Save / Edit / Reset Form
-  const resetEditorForm = () => {
+  const resetEditorForm = (clearFeedback = true) => {
     articleForm.reset();
     editingId.value = "";
     editorModeBadge.textContent = "Artikel Baru";
@@ -391,7 +404,7 @@ document.addEventListener("DOMContentLoaded", () => {
     readTimeManual = false;
     setBodyHtml("");
     setCoverPreview("");
-    editorFeedback.textContent = "";
+    if (clearFeedback) editorFeedback.textContent = "";
     updateLivePreview();
   };
 
@@ -402,8 +415,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const date = artDate.value || todayStr();
     const excerpt = artExcerpt.value.trim();
     const body = getBodyHtml();
+    const bodyPlainText = body.replace(/<[^>]+>/g, "").trim();
 
-    if (!title || !excerpt || !body) {
+    if (!title || !excerpt || !bodyPlainText) {
       showFeedback(editorFeedback, "Mohon lengkapi Judul, Ringkasan, dan Konten Lengkap Artikel.", "error");
       return;
     }
@@ -441,11 +455,11 @@ document.addEventListener("DOMContentLoaded", () => {
         coverImage: currentCoverData,
         status
       });
-      showFeedback(editorFeedback, `Artikel "${title}" berhasil ditambahkan!`, "success");
+      showFeedback(editorFeedback, `Artikel "${title}" berhasil ditambahkan dan tersimpan!`, "success");
     }
 
     saveArticlesLocal();
-    resetEditorForm();
+    resetEditorForm(false);
   };
 
   articleForm?.addEventListener("submit", (e) => {
@@ -454,8 +468,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   saveDraftBtn?.addEventListener("click", () => saveArticle("draft"));
-  resetFormBtn?.addEventListener("click", resetEditorForm);
-  cancelEditBtn?.addEventListener("click", resetEditorForm);
+  resetFormBtn?.addEventListener("click", () => resetEditorForm(true));
+  cancelEditBtn?.addEventListener("click", () => resetEditorForm(true));
 
   // Render Article List
   const renderList = () => {
@@ -568,6 +582,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      [previewModal, syncModal, settingsModal].forEach((m) => {
+        if (m) toggleModal(m, false);
+      });
+    }
+  });
+
   // Download / Import / Reset JSON
   downloadJsonBtn?.addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(articles, null, 2)], { type: "application/json" });
@@ -596,6 +618,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
     reader.readAsText(file);
+    e.target.value = "";
   });
 
   resetDefaultBtn?.addEventListener("click", () => {
