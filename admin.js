@@ -152,10 +152,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initData();
   };
 
-  if (sessionStorage.getItem(SESSION_KEY) === "1") {
-    unlockAdmin();
-  }
-
   togglePassBtn?.addEventListener("click", () => {
     const isPass = adminPassword.type === "password";
     adminPassword.type = isPass ? "text" : "password";
@@ -698,4 +694,8 @@ document.addEventListener("DOMContentLoaded", () => {
       showFeedback(syncFeedback, "Gagal publish ke GitHub: " + err.message, "error");
     }
   });
+
+  if (sessionStorage.getItem(SESSION_KEY) === "1") {
+    unlockAdmin();
+  }
 });
