@@ -125,21 +125,29 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  const articleDetails = {
-    "halal-sjph": {
-      tag: "Artikel • BPJPH Halal",
+  const defaultArticles = [
+    {
+      id: "halal-sjph",
+      category: "BPJPH Halal",
+      readTime: "5 Menit Baca",
       title: "Wajib Halal Produk Kosmetik & Pangan: Checklist Dokumen SJPH",
+      excerpt: "Pelajari persyaratan terbaru Sistem Jaminan Produk Halal agar proses audit LPH berjalan mulus tanpa penundaan.",
       body: `
         <p>Memasuki fase penahapan wajib halal di Indonesia, pelaku usaha perlu menyiapkan Sistem Jaminan Produk Halal (SJPH) sebelum mendaftar di SiHalal.</p>
         <ul>
           <li><strong>Komitmen &amp; Kebijakan Halal:</strong> Ditandatangani pimpinan perusahaan dan disosialisasikan ke tim internal.</li>
           <li><strong>Matriks Bahan &amp; Dokumen Pendukung:</strong> Sertifikat halal bahan baku, CoA, atau alur proses bebas kontaminasi silang.</li>
           <li><strong>Audit Internal &amp; Kaji Ulang Manajemen:</strong> Bukti evaluasi berkala sebelum audit resmi LPH dilakukan.</li>
-        </ul>`
+        </ul>`,
+      coverImage: "",
+      status: "published"
     },
-    "idak-cdakb": {
-      tag: "Artikel • Kemenkes RI",
-      title: "4 Hal yang Sering Menghambat Pengajuan IDAK & CDAKB",
+    {
+      id: "idak-cdakb",
+      category: "Kemenkes RI",
+      readTime: "4 Menit Baca",
+      title: "4 Hal yang Sering Menghambat Pengajuan IDAK & CDAKB di Indonesia",
+      excerpt: "Ketahui kesalahan umum pada dokumen gudang, penanggung jawab teknis, dan SOP distribusi yang kerap membuat pengajuan tertunda.",
       body: `
         <p>Banyak perusahaan distributor alat kesehatan mengalami revisi berulang karena hal administratif berikut:</p>
         <ul>
@@ -147,20 +155,35 @@ document.addEventListener("DOMContentLoaded", () => {
           <li><strong>Denah &amp; Alur Gudang:</strong> Tidak ada pemisahan jelas antara area karantina, barang layak jual, dan retur.</li>
           <li><strong>Kalibrasi &amp; Monitoring Suhu:</strong> Alat ukur suhu gudang belum memiliki sertifikat kalibrasi yang masih berlaku.</li>
           <li><strong>SOP CDAKB Tidak Konsisten:</strong> Prosedur tertulis tidak selaras dengan kondisi operasional di lapangan.</li>
-        </ul>`
+        </ul>`,
+      coverImage: "",
+      status: "published"
     },
-    "smkpo-pangan": {
-      tag: "Artikel • BPOM RI",
+    {
+      id: "smkpo-pangan",
+      category: "BPOM RI",
+      readTime: "4 Menit Baca",
       title: "Sertifikat SMKPO untuk Importir Pangan: Titik Rawan Penolakan",
+      excerpt: "Panduan praktis mempersiapkan sarana gudang dan dokumen keamanan pangan sebelum inspeksi BPOM dilakukan.",
       body: `
         <p>Sertifikat Sistem Manajemen Keamanan Pangan Olahan (SMKPO) menjadi syarat penting bagi importir pangan olahan di Indonesia.</p>
         <ul>
           <li><strong>Sanitasi &amp; Pengendalian Hama:</strong> Dokumentasi pest control dan kebersihan gudang harus tercatat rutin.</li>
           <li><strong>Sistem Ketertelusuran (Traceability):</strong> Kemampuan melacak batch barang masuk dan keluar (FEFO/FIFO).</li>
           <li><strong>Penanganan Produk Rusak/Recall:</strong> SOP penarikan produk harus siap diuji saat inspeksi.</li>
-        </ul>`
+        </ul>`,
+      coverImage: "",
+      status: "published"
     }
-  };
+  ];
+
+  const escapeHtml = (str = "") =>
+    String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
 
   const modal = document.getElementById("detailModal");
   const modalTag = document.getElementById("modalTag");
@@ -173,7 +196,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!item) return;
     modalTag.textContent = item.tag;
     modalTitle.textContent = item.title;
-    modalBody.innerHTML = item.body;
+    const coverHtml = item.coverImage
+      ? `<img src="${escapeHtml(item.coverImage)}" alt="${escapeHtml(item.title)}" class="modal-cover" />`
+      : "";
+    modalBody.innerHTML = coverHtml + item.body;
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
   };
@@ -190,11 +216,88 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  document.querySelectorAll("[data-article]").forEach((el) => {
-    el.addEventListener("click", () => {
-      const key = el.getAttribute("data-article");
-      openModal(articleDetails[key]);
+  const renderArticles = (articles) => {
+    const grid = document.getElementById("articlesGrid");
+    if (!grid) return;
+
+    const published = (articles || []).filter((a) => a.status !== "draft");
+    if (!published.length) {
+      grid.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);text-align:center;">Belum ada artikel yang dipublikasikan.</p>';
+      return;
+    }
+
+    grid.innerHTML = published
+      .map(
+        (art, idx) => `
+        <article class="article-card reveal is-visible" style="transition-delay:${idx * 60}ms">
+          ${
+            art.coverImage
+              ? `<div class="article-cover"><img src="${escapeHtml(art.coverImage)}" alt="${escapeHtml(art.title)}" loading="lazy" /></div>`
+              : ""
+          }
+          <div class="article-meta">
+            <span class="article-cat">${escapeHtml(art.category || "Regulasi")}</span>
+            <span>${escapeHtml(art.readTime || "4 Menit Baca")}</span>
+          </div>
+          <h3>${escapeHtml(art.title)}</h3>
+          <p>${escapeHtml(art.excerpt || "")}</p>
+          <button type="button" class="article-read-btn" data-article-id="${escapeHtml(art.id)}">Baca Ringkasan &rarr;</button>
+        </article>`
+      )
+      .join("");
+
+    grid.querySelectorAll("[data-article-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-article-id");
+        const found = published.find((a) => a.id === id);
+        if (found) {
+          openModal({
+            tag: `Artikel • ${found.category || "Regulasi"}`,
+            title: found.title,
+            body: found.body,
+            coverImage: found.coverImage
+          });
+        }
+      });
     });
+  };
+
+  const loadArticles = async () => {
+    try {
+      const localRaw = localStorage.getItem("halalteknova_articles");
+      if (localRaw) {
+        const parsed = JSON.parse(localRaw);
+        if (Array.isArray(parsed)) {
+          renderArticles(parsed);
+          return;
+        }
+      }
+    } catch (_) {
+      // ignore localStorage errors
+    }
+
+    try {
+      const res = await fetch("data/articles.json", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          renderArticles(data);
+          return;
+        }
+      }
+    } catch (_) {
+      // fallback to defaultArticles (e.g. file:// protocol)
+    }
+
+    renderArticles(defaultArticles);
+  };
+
+  loadArticles();
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === "halalteknova_articles") {
+      loadArticles();
+    }
   });
 
   modalClose?.addEventListener("click", closeModal);
