@@ -1,0 +1,35 @@
+[
+  {
+    "id": "halal-sjph",
+    "title": "Wajib Halal Produk Kosmetik & Pangan: Checklist Dokumen SJPH",
+    "category": "BPJPH Halal",
+    "readTime": "5 Menit Baca",
+    "excerpt": "Pelajari persyaratan terbaru Sistem Jaminan Produk Halal agar proses audit LPH berjalan mulus tanpa penundaan.",
+    "body": "<p>Memasuki fase penahapan wajib halal di Indonesia, pelaku usaha perlu menyiapkan Sistem Jaminan Produk Halal (SJPH) sebelum mendaftar di SiHalal.</p><ul><li><strong>Komitmen &amp; Kebijakan Halal:</strong> Ditandatangani pimpinan perusahaan dan disosialisasikan ke tim internal.</li><li><strong>Matriks Bahan &amp; Dokumen Pendukung:</strong> Sertifikat halal bahan baku, CoA, atau alur proses bebas kontaminasi silang.</li><li><strong>Audit Internal &amp; Kaji Ulang Manajemen:</strong> Bukti evaluasi berkala sebelum audit resmi LPH dilakukan.</li></ul>",
+    "coverImage": "",
+    "date": "2026-12-01",
+    "status": "published"
+  },
+  {
+    "id": "idak-cdakb",
+    "title": "4 Hal yang Sering Menghambat Pengajuan IDAK & CDAKB di Indonesia",
+    "category": "Kemenkes RI",
+    "readTime": "4 Menit Baca",
+    "excerpt": "Ketahui kesalahan umum pada dokumen gudang, penanggung jawab teknis, dan SOP distribusi yang kerap membuat pengajuan tertunda.",
+    "body": "<p>Banyak perusahaan distributor alat kesehatan mengalami revisi berulang karena hal administratif berikut:</p><ul><li><strong>Kualifikasi PJT (Penanggung Jawab Teknis):</strong> Pendidikan dan STR/SIP tidak sesuai kelompok alkes yang didistribusikan.</li><li><strong>Denah &amp; Alur Gudang:</strong> Tidak ada pemisahan jelas antara area karantina, barang layak jual, dan retur.</li><li><strong>Kalibrasi &amp; Monitoring Suhu:</strong> Alat ukur suhu gudang belum memiliki sertifikat kalibrasi yang masih berlaku.</li><li><strong>SOP CDAKB Tidak Konsisten:</strong> Prosedur tertulis tidak selaras dengan kondisi operasional di lapangan.</li></ul>",
+    "coverImage": "",
+    "date": "2026-12-10",
+    "status": "published"
+  },
+  {
+    "id": "smkpo-pangan",
+    "title": "Sertifikat SMKPO untuk Importir Pangan: Titik Rawan Penolakan",
+    "category": "BPOM RI",
+    "readTime": "4 Menit Baca",
+    "excerpt": "Panduan praktis mempersiapkan sarana gudang dan dokumen keamanan pangan sebelum inspeksi BPOM dilakukan.",
+    "body": "<p>Sertifikat Sistem Manajemen Keamanan Pangan Olahan (SMKPO) menjadi syarat penting bagi importir pangan olahan di Indonesia.</p><ul><li><strong>Sanitasi &amp; Pengendalian Hama:</strong> Dokumentasi pest control dan kebersihan gudang harus tercatat rutin.</li><li><strong>Sistem Ketertelusuran (Traceability):</strong> Kemampuan melacak batch barang masuk dan keluar (FEFO/FIFO).</li><li><strong>Penanganan Produk Rusak/Recall:</strong> SOP penarikan produk harus siap diuji saat inspeksi.</li></ul>",
+    "coverImage": "",
+    "date": "2026-12-18",
+    "status": "published"
+  }
+]

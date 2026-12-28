@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Artikel | Halalteknova Indonesia</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="admin.css?v=1" />
+</head>
+<body class="admin-body">
+
+  <!-- Login Gate -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="url(#htn-admin-grad)"/>
+            <path d="M9 10v12M23 10v12M9 16h14" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="23" cy="10" r="2.5" fill="#13BCCE"/>
+            <defs>
+              <linearGradient id="htn-admin-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00418C"/>
+                <stop offset="1" stop-color="#00A5CD"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-name">Halal<span class="brand-accent">teknova</span></span>
+          <span class="brand-sub">Admin Portal &bull; Manajemen Artikel</span>
+        </div>
+      </div>
+
+      <h1>Masuk ke Panel Admin</h1>
+      <p class="login-desc">Kelola, unggah, dan publikasikan artikel regulasi untuk website Halalteknova.</p>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="adminPassword">Kata Sandi Admin</label>
+          <div class="password-wrap">
+            <input type="password" id="adminPassword" placeholder="Masukkan kata sandi..." required autocomplete="current-password" />
+            <button type="button" class="toggle-pass" id="togglePassBtn" aria-label="Tampilkan kata sandi">Lihat</button>
+          </div>
+        </div>
+        <p class="login-hint">Kata sandi default: <code>halalteknova2026</code> (dapat diubah di Pengaturan).</p>
+        <p class="form-feedback" id="loginFeedback"></p>
+        <button type="submit" class="btn btn-primary btn-full">Masuk ke Dashboard</button>
+      </form>
+
+      <a href="index.html" class="login-back">&larr; Kembali ke Website Utama</a>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard -->
+  <div class="admin-app hidden" id="adminApp">
+    <!-- Admin Header -->
+    <header class="admin-header">
+      <div class="container admin-header-inner">
+        <div class="admin-brand-wrap">
+          <a href="index.html" class="brand">
+            <span class="brand-mark">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="url(#htn-top-grad)"/>
+                <path d="M9 10v12M23 10v12M9 16h14" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="23" cy="10" r="2.5" fill="#13BCCE"/>
+                <defs>
+                  <linearGradient id="htn-top-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#00418C"/>
+                    <stop offset="1" stop-color="#00A5CD"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Halal<span class="brand-accent">teknova</span></span>
+              <span class="brand-sub">Admin Artikel</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="admin-header-actions">
+          <a href="index.html#artikel" target="_blank" class="btn btn-outline btn-sm">Lihat Website</a>
+          <button type="button" class="btn btn-primary btn-sm" id="openSyncBtn">Publish / Export JSON</button>
+          <button type="button" class="btn btn-outline btn-sm" id="openSettingsBtn">Pengaturan</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <!-- Stats Row -->
+      <div class="admin-stats">
+        <div class="stat-box">
+          <span class="stat-label">Total Artikel</span>
+          <strong class="stat-value" id="statTotal">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Tayang (Published)</span>
+          <strong class="stat-value stat-green" id="statPublished">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Draft</span>
+          <strong class="stat-value stat-amber" id="statDraft">0</strong>
+        </div>
+      </div>
+
+      <div class="admin-workspace">
+        <!-- Left: Article Form -->
+        <section class="admin-panel editor-panel">
+          <div class="panel-header">
+            <div>
+              <span class="panel-eyebrow" id="editorModeBadge">Artikel Baru</span>
+              <h2 id="editorHeading">Upload Artikel Baru</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm hidden" id="cancelEditBtn">Batal Edit</button>
+          </div>
+
+          <form id="articleForm" class="article-form">
+            <input type="hidden" id="editingId" value="" />
+
+            <div class="form-group">
+              <label for="artTitle">Judul Artikel *</label>
+              <input type="text" id="artTitle" placeholder="Contoh: Panduan Registrasi Kosmetik BPOM Terbaru 2026" required />
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="artCategory">Kategori *</label>
+                <select id="artCategory" required>
+                  <option value="BPJPH Halal">BPJPH Halal</option>
+                  <option value="Kemenkes RI">Kemenkes RI</option>
+                  <option value="BPOM RI">BPOM RI</option>
+                  <option value="PKRT & Suplemen">PKRT &amp; Suplemen</option>
+                  <option value="Regulasi Impor">Regulasi Impor</option>
+                  <option value="Edukasi Regulasi">Edukasi Regulasi</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="artReadTime">Estimasi Baca</label>
+                <input type="text" id="artReadTime" placeholder="4 Menit Baca" value="4 Menit Baca" />
+              </div>
+
+              <div class="form-group">
+                <label for="artDate">Tanggal</label>
+                <input type="date" id="artDate" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Gambar Sampul (Opsional)</label>
+              <div class="cover-input-row">
+                <label class="file-upload-btn">
+                  <input type="file" id="artCoverFile" accept="image/*" hidden />
+                  <span>Pilih Gambar</span>
+                </label>
+                <input type="url" id="artCoverUrl" placeholder="Atau tempel URL gambar (https://...)" />
+                <button type="button" class="btn btn-outline btn-sm hidden" id="removeCoverBtn">Hapus</button>
+              </div>
+              <div class="cover-preview-box hidden" id="coverPreviewBox">
+                <img id="coverPreviewImg" alt="Preview sampul" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="artExcerpt">Ringkasan Singkat (Tampil di Kartu) *</label>
+              <textarea id="artExcerpt" rows="2" placeholder="Tulis ringkasan 1–2 kalimat yang menarik pembaca..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <div class="editor-label-row">
+                <label>Konten Lengkap Artikel *</label>
+                <button type="button" class="btn-link-sm" id="toggleHtmlBtn">&lt;/&gt; Mode HTML</button>
+              </div>
+
+              <div class="rte-toolbar" id="rteToolbar">
+                <button type="button" data-cmd="bold" title="Tebal"><b>B</b></button>
+                <button type="button" data-cmd="italic" title="Miring"><i>I</i></button>
+                <button type="button" data-cmd="formatBlock" data-val="h4" title="Subjudul">H4</button>
+                <button type="button" data-cmd="formatBlock" data-val="p" title="Paragraf">P</button>
+                <button type="button" data-cmd="insertUnorderedList" title="Daftar Poin">&bull; List</button>
+                <button type="button" data-cmd="insertOrderedList" title="Daftar Angka">1. List</button>
+                <button type="button" id="rteLinkBtn" title="Sisipkan Tautan">Link</button>
+                <button type="button" data-cmd="removeFormat" title="Hapus Format">Clear</button>
+              </div>
+
+              <div id="artBodyEditor" class="rte-editor" contenteditable="true" data-placeholder="Tulis isi artikel lengkap di sini... Gunakan toolbar di atas untuk memformat teks atau daftar poin."></div>
+              <textarea id="artBodyHtml" class="rte-html hidden" rows="10" placeholder="<p>Tulis HTML artikel...</p>"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" data-submit-status="published">Simpan &amp; Publikasikan</button>
+              <button type="button" class="btn btn-outline" id="saveDraftBtn">Simpan sebagai Draft</button>
+              <button type="button" class="btn btn-ghost" id="resetFormBtn">Reset</button>
+            </div>
+            <p class="form-feedback" id="editorFeedback"></p>
+          </form>
+        </section>
+
+        <!-- Right: Live Preview & Article List -->
+        <aside class="admin-sidebar">
+          <!-- Live Preview -->
+          <section class="admin-panel preview-panel">
+            <div class="panel-header">
+              <div>
+                <span class="panel-eyebrow">Live Preview</span>
+                <h3>Tampilan di Website</h3>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="previewModalBtn">Preview Modal</button>
+            </div>
+            <div id="liveCardPreview" class="preview-card-wrap"></div>
+          </section>
+
+          <!-- Article List -->
+          <section class="admin-panel list-panel">
+            <div class="panel-header">
+              <div>
+                <span class="panel-eyebrow">Database Artikel</span>
+                <h3>Daftar Artikel</h3>
+              </div>
+            </div>
+
+            <div class="list-filters">
+              <input type="search" id="searchInput" placeholder="Cari judul artikel..." />
+              <select id="filterStatus">
+                <option value="all">Semua Status</option>
+                <option value="published">Tayang</option>
+                <option value="draft">Draft</option>
+              </select>
+            </div>
+
+            <div id="articleList" class="admin-article-list"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Preview Artikel -->
+  <div class="modal-overlay" id="previewModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="previewModalClose" aria-label="Tutup">&times;</button>
+      <span class="modal-tag" id="prevModalTag">Artikel</span>
+      <h3 class="modal-title" id="prevModalTitle">Judul Artikel</h3>
+      <div class="modal-body" id="prevModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Publish / Sync -->
+  <div class="modal-overlay" id="syncModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-box modal-wide">
+      <button type="button" class="modal-close" id="syncModalClose" aria-label="Tutup">&times;</button>
+      <span class="modal-tag">Sinkronisasi Website</span>
+      <h3 class="modal-title">Publish Artikel ke Website Live</h3>
+      <div class="modal-body">
+        <p>Artikel yang Anda simpan langsung aktif di browser ini (<strong>Local Preview</strong>). Untuk menayangkan ke semua pengunjung website Halalteknova di Vercel, pilih salah satu metode berikut:</p>
+
+        <div class="sync-option-card">
+          <h4>1. Download <code>articles.json</code> (Manual via Git / Vercel)</h4>
+          <p>Unduh file JSON terbaru, lalu simpan ke folder <code>data/articles.json</code> dan push ke repository Anda.</p>
+          <div class="sync-btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="downloadJsonBtn">Download articles.json</button>
+            <label class="btn btn-outline btn-sm file-label-btn">
+              Import articles.json
+              <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetDefaultBtn">Reset ke Default</button>
+          </div>
+        </div>
+
+        <div class="sync-option-card">
+          <h4>2. Auto-Publish Langsung ke GitHub &rarr; Vercel</h4>
+          <p>Jika website ini terhubung ke GitHub + Vercel, Anda bisa langsung commit <code>data/articles.json</code> dari sini tanpa membuka terminal.</p>
+          <div class="sync-btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="publishGithubBtn">Publish Langsung ke GitHub</button>
+            <button type="button" class="btn btn-outline btn-sm" id="gotoGhSettingsBtn">Atur Repo &amp; Token</button>
+          </div>
+          <p class="form-feedback" id="syncFeedback"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pengaturan -->
+  <div class="modal-overlay" id="settingsModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="settingsModalClose" aria-label="Tutup">&times;</button>
+      <span class="modal-tag">Pengaturan Admin</span>
+      <h3 class="modal-title">Keamanan &amp; Integrasi GitHub</h3>
+      <form id="settingsForm" class="settings-form">
+        <div class="form-group">
+          <label for="newPasswordInput">Ubah Kata Sandi Admin (kosongkan jika tidak diubah)</label>
+          <input type="password" id="newPasswordInput" placeholder="Kata sandi baru..." />
+        </div>
+        <hr class="divider" />
+        <div class="form-group">
+          <label for="ghRepoInput">GitHub Repository (format: <code>username/repo</code>)</label>
+          <input type="text" id="ghRepoInput" placeholder="contoh: halalteknova/website" />
+        </div>
+        <div class="form-group">
+          <label for="ghBranchInput">Branch</label>
+          <input type="text" id="ghBranchInput" placeholder="main" value="main" />
+        </div>
+        <div class="form-group">
+          <label for="ghTokenInput">GitHub Personal Access Token (disimpan lokal di browser ini)</label>
+          <input type="password" id="ghTokenInput" placeholder="ghp_..." />
+        </div>
+        <p class="form-feedback" id="settingsFeedback"></p>
+        <button type="submit" class="btn btn-primary btn-full">Simpan Pengaturan</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js?v=1"></script>
+</body>
+</html>
