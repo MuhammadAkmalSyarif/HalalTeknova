@@ -204,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (_) {}
 
     try {
-      const res = await fetch("data/articles.json", { cache: "no-store" });
+      const res = await fetch("../data/articles.json", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && data.length) {
