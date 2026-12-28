@@ -264,10 +264,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const loadArticles = async () => {
     try {
+      const apiRes = await fetch("api/articles", { cache: "no-store" });
+      if (apiRes.ok) {
+        const apiData = await apiRes.json();
+        if (Array.isArray(apiData)) {
+          localStorage.setItem("halalteknova_articles", JSON.stringify(apiData));
+          renderArticles(apiData);
+          return;
+        }
+      }
+    } catch (_) {
+      // not running local Node API
+    }
+
+    try {
       const localRaw = localStorage.getItem("halalteknova_articles");
       if (localRaw) {
         const parsed = JSON.parse(localRaw);
-        if (Array.isArray(parsed)) {
+        if (Array.isArray(parsed) && parsed.length > 0) {
           renderArticles(parsed);
           return;
         }

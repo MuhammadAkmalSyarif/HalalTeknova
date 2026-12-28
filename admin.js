@@ -198,11 +198,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const initData = async () => {
     artDate.value = todayStr();
+
+    try {
+      const apiRes = await fetch("../api/articles", { cache: "no-store" });
+      if (apiRes.ok) {
+        const apiData = await apiRes.json();
+        if (Array.isArray(apiData)) {
+          articles = apiData;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
+          updateStats();
+          renderList();
+          updateLivePreview();
+          return;
+        }
+      }
+    } catch (_) {}
+
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
+        if (Array.isArray(parsed) && parsed.length > 0) {
           articles = parsed;
           updateStats();
           renderList();
