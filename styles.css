@@ -211,6 +211,30 @@ a {
   gap: 11px;
 }
 
+.brand-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-footer {
+  background: var(--white);
+  padding: 10px 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.brand-logo-footer {
+  height: 38px;
+}
+
+@media (max-width: 768px) {
+  .brand-logo {
+    height: 36px;
+  }
+}
+
 .brand-text {
   display: flex;
   flex-direction: column;
